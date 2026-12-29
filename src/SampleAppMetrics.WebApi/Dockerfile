@@ -12,19 +12,19 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["src/GHLearning.AppMetricsSample.WebApi/GHLearning.AppMetricsSample.WebApi.csproj", "src/GHLearning.AppMetricsSample.WebApi/"]
-RUN dotnet restore "./src/GHLearning.AppMetricsSample.WebApi/GHLearning.AppMetricsSample.WebApi.csproj"
+COPY ["src/SampleAppMetrics.WebApi/SampleAppMetrics.WebApi.csproj", "src/SampleAppMetrics.WebApi/"]
+RUN dotnet restore "./src/SampleAppMetrics.WebApi/SampleAppMetrics.WebApi.csproj"
 COPY . .
-WORKDIR "/src/src/GHLearning.AppMetricsSample.WebApi"
-RUN dotnet build "./GHLearning.AppMetricsSample.WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/src/SampleAppMetrics.WebApi"
+RUN dotnet build "./SampleAppMetrics.WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # 此階段可用來發佈要複製到最終階段的服務專案
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./GHLearning.AppMetricsSample.WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./SampleAppMetrics.WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # 此階段用於生產環境，或以一般模式從 VS 執行時 (未使用偵錯設定時的預設值)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "GHLearning.AppMetricsSample.WebApi.dll"]
+ENTRYPOINT ["dotnet", "SampleAppMetrics.WebApi.dll"]

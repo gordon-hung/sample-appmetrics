@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace GHLearning.AppMetricsSample.WebApi.Controllers;
+namespace SampleAppMetrics.WebApi.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

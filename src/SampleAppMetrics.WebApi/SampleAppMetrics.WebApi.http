@@ -1,0 +1,6 @@
+@SampleAppMetrics.WebApi_HostAddress = http://localhost:5168
+
+GET {{SampleAppMetrics.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

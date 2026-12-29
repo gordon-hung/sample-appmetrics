@@ -1,8 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Net;
-using GHLearning.AppMetricsSample.WebApi.Metrics;
+using SampleAppMetrics.WebApi.Metrics;
 
-namespace GHLearning.AppMetricsSample.WebApi.Middlewares;
+namespace SampleAppMetrics.WebApi.Middlewares;
 
 public class AppMetricMiddleware(
 	ILogger<AppMetricMiddleware> logger,

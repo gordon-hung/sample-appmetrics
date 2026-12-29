@@ -1,6 +1,6 @@
-# ghlearning-appmetrics-sample
+# sample-appmetrics
 
-[![.NET](https://github.com/gordon-hung/ghlearning-appmetrics-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-appmetrics-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-appmetrics-sample)
+[![.NET](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-appmetrics)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -32,9 +32,9 @@ An ASP.NET Core Web API that publishes **custom application metrics** with `Syst
 Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download). Docker is optional.
 
 ```bash
-dotnet run --project src/GHLearning.AppMetricsSample.WebApi
+dotnet run --project src/SampleAppMetrics.WebApi
 # or
-docker build -f src/GHLearning.AppMetricsSample.WebApi/Dockerfile -t appmetrics-sample .
+docker build -f src/SampleAppMetrics.WebApi/Dockerfile -t appmetrics-sample .
 ```
 
 Point Prometheus at `/metrics` and import `App Metrics-*.json` into Grafana.
