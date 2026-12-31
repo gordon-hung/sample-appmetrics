@@ -87,4 +87,4 @@ app.MapHealthChecks("/healthz", new HealthCheckOptions
 
 app.MapPrometheusScrapingEndpoint("/metrics").AllowAnonymous();
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);
