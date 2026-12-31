@@ -35,7 +35,7 @@ public class AppMetricMiddleware(
 
 		var stopwatch = Stopwatch.StartNew();
 		logger.LogInformation(
-			"Service: {serviceName},Application: {applicationName}, Environment: {environmentName}, Request Path: {requestPath}, Start Time: { StartTime}",
+			"Service: {serviceName},Application: {applicationName}, Environment: {environmentName}, Request Path: {requestPath}, Start Time: {StartTime}",
 			serviceName,
 			applicationName,
 			environmentName,
@@ -47,7 +47,7 @@ public class AppMetricMiddleware(
 			await next(context).ConfigureAwait(false);
 			stopwatch.Stop();
 			logger.LogInformation(
-				"Service: {serviceName},Application: {applicationName}, Environment: {environmentName}, Request Path: {requestPath}, Status Code: {context.Response.StatusCode}, Duration: {stopwatch.ElapsedMilliseconds} ms",
+				"Service: {serviceName},Application: {applicationName}, Environment: {environmentName}, Request Path: {requestPath}, Status Code: {StatusCode}, Duration: {ElapsedMilliseconds} ms",
 				serviceName,
 				applicationName,
 				environmentName,
@@ -61,7 +61,7 @@ public class AppMetricMiddleware(
 			stopwatch.Stop();
 			logger.LogError(
 				ex,
-				"Service: {serviceName},Application: {applicationName}, Environment: {environmentName}, Request Path: {requestPath}, Status Code: {context.Response.StatusCode}, Duration: {stopwatch.ElapsedMilliseconds} ms",
+				"Service: {serviceName},Application: {applicationName}, Environment: {environmentName}, Request Path: {requestPath}, Status Code: {StatusCode}, Duration: {ElapsedMilliseconds} ms",
 				serviceName,
 				applicationName,
 				environmentName,
