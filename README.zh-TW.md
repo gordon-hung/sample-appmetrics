@@ -1,6 +1,6 @@
 # sample-appmetrics
 
-[![.NET](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-appmetrics)
+[![.NET](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-appmetrics) [![codecov](https://codecov.io/github/gordon-hung/sample-appmetrics/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-appmetrics)
 
 [English](README.md) | **繁體中文**
 
@@ -98,6 +98,14 @@ exporter 透過名為 `OpenTelemetry-Exporter-Prometheus` 的 [EventSource](http
 
 * [OpenTelemetry](https://opentelemetry.io/)
 * [Prometheus](https://prometheus.io/)
+
+## 執行測試
+
+```bash
+dotnet test
+```
+
+`tests/SampleAppMetrics.WebApiTests` 的測試在記憶體中執行應用程式，不需要 Prometheus。
 
 ## 給 AI agent
 

@@ -1,6 +1,6 @@
 # sample-appmetrics
 
-[![.NET](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-appmetrics)
+[![.NET](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-appmetrics/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-appmetrics) [![codecov](https://codecov.io/github/gordon-hung/sample-appmetrics/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-appmetrics)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -98,6 +98,14 @@ The exporter logs through an [EventSource](https://learn.microsoft.com/dotnet/ap
 
 * [OpenTelemetry](https://opentelemetry.io/)
 * [Prometheus](https://prometheus.io/)
+
+## Running the tests
+
+```bash
+dotnet test
+```
+
+The tests in `tests/SampleAppMetrics.WebApiTests` run the app in memory; no Prometheus server is needed.
 
 ## For AI agents
 

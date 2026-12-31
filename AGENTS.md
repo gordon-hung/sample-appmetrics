@@ -21,17 +21,19 @@ The README explains what this sample demonstrates, how it is organised and how t
 - Root namespace: `SampleAppMetrics.*`. Keep namespaces aligned with project and folder names.
 - Projects:
   - `src/SampleAppMetrics.WebApi/SampleAppMetrics.WebApi.csproj` (web)
+  - `tests/SampleAppMetrics.WebApiTests/SampleAppMetrics.WebApiTests.csproj` (tests)
 
 ## Build and test
 
 ```bash
 dotnet restore
 dotnet build
+dotnet test
 ```
 
-This repository has no test projects. At minimum, make sure `dotnet build` succeeds without new warnings.
+Tests must stay isolated: never connect to a real Prometheus server or any other external service. Read metrics from the in-memory `/metrics` endpoint, and start the app through `IsolatedAppFactory`. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
 
-CI runs on GitHub Actions: `.github/workflows/dotnet.yml`, `.github/workflows/sonarcloud.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
+CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`, `.github/workflows/sonarcloud.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 
 ## Conventions
 
